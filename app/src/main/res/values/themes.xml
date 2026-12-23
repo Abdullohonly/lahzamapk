@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.Lahzam" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lahzam</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/lahzam</item>
+    </style>
+
+    <style name="Theme.Lahzam.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/lahzam</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.Lahzam</item>
+    </style>
+</resources>
