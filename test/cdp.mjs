@@ -22,6 +22,8 @@ const exprs = {
   audio: `navigator.mediaDevices.getUserMedia({ audio: true }).then(s => { const r = { ok: true, tracks: s.getTracks().map(t => t.kind + ':' + t.label) }; s.getTracks().forEach(t => t.stop()); return r; }, e => ({ ok: false, name: e.name, msg: e.message }))`,
   front: `navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } }).then(s => { const r = { ok: true, tracks: s.getTracks().map(t => t.label) }; s.getTracks().forEach(t => t.stop()); return r; }, e => ({ ok: false, name: e.name, msg: e.message }))`,
   devices: `navigator.mediaDevices.enumerateDevices().then(d => d.map(x => x.kind + ':' + x.label))`,
+  google: `(() => { const a = [...document.querySelectorAll('a,button')].find(x => /Google bilan/.test(x.textContent)); if (!a) return { found: false }; const h = a.getAttribute('href'); a.click(); return { found: true, href: h ? h.slice(0, 80) : null }; })()`,
+  page: `({ url: location.href.slice(0, 120), body: (document.body && document.body.innerText || '').slice(0, 400) })`,
   save: `(async () => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#FF5A1F'; g.fillRect(0,0,64,64); const b = await new Promise(r => c.toBlob(r, 'image/png')); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'lahzam-test.png'; document.body.appendChild(a); a.click(); a.remove(); return { size: b.size }; })()`
 };
 const r = await ev(exprs[mode] || mode);

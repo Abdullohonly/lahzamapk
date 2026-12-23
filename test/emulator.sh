@@ -44,6 +44,10 @@ shot 2-saqlandi
 adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path > $OUT/gallery.txt 2>&1; adb shell ls -la /sdcard/Pictures/Lahzam/ >> $OUT/gallery.txt 2>&1; cat $OUT/gallery.txt
 adb shell dumpsys package uz.lahzam.app | grep -E "CAMERA|RECORD_AUDIO" > $OUT/perms.txt; cat $OUT/perms.txt
 shot 3-oxiri
+node test/cdp.mjs google > $OUT/google.json; cat $OUT/google.json
+sleep 10
+shot 4-google
+node test/cdp.mjs page > $OUT/google-page.json; cat $OUT/google-page.json
 adb logcat -d | grep -iE "lahzam|AndroidRuntime|FATAL|chromium" | tail -400 > $OUT/logcat.txt
 adb forward --remove-all || true
 exit 0
