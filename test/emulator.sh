@@ -41,7 +41,7 @@ node test/cdp.mjs devices > $OUT/devices2.json; cat $OUT/devices2.json
 node test/cdp.mjs save > $OUT/save.json; cat $OUT/save.json
 sleep 4
 shot 2-saqlandi
-adb shell ls -la /sdcard/Pictures/Lahzam/ > $OUT/gallery.txt 2>&1; cat $OUT/gallery.txt
+adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path > $OUT/gallery.txt 2>&1; adb shell ls -la /sdcard/Pictures/Lahzam/ >> $OUT/gallery.txt 2>&1; cat $OUT/gallery.txt
 adb shell dumpsys package uz.lahzam.app | grep -E "CAMERA|RECORD_AUDIO" > $OUT/perms.txt; cat $OUT/perms.txt
 shot 3-oxiri
 adb logcat -d | grep -iE "lahzam|AndroidRuntime|FATAL|chromium" | tail -400 > $OUT/logcat.txt

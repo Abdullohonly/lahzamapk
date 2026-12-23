@@ -3,6 +3,10 @@ name: Lahzam APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'test/**'
+      - '.github/workflows/emulator.yml'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:

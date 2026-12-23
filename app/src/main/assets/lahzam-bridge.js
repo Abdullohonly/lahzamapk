@@ -43,9 +43,31 @@
       r.readAsDataURL(blob.slice(off, off + STEP));
     })();
   }
+  // Saytning CSP'si blob: ga fetch qilishni taqiqlaydi, shuning uchun blob obyektining o'zini eslab qolamiz
+  var BLOBS = new Map();
+  var cou = URL.createObjectURL, rou = URL.revokeObjectURL;
+  URL.createObjectURL = function (o) {
+    var u = cou.apply(URL, arguments);
+    try { if (o instanceof Blob) BLOBS.set(u, o); } catch (e) {}
+    return u;
+  };
+  URL.revokeObjectURL = function (u) {
+    setTimeout(function () { BLOBS.delete(u); }, 60000);
+    return rou.apply(URL, arguments);
+  };
+  function dataBlob(u) {
+    var i = u.indexOf(','), meta = u.slice(5, i), b64 = /;base64/i.test(meta);
+    var s = b64 ? atob(u.slice(i + 1)) : decodeURIComponent(u.slice(i + 1));
+    var a = new Uint8Array(s.length);
+    for (var k = 0; k < s.length; k++) a[k] = s.charCodeAt(k) & 255;
+    return new Blob([a], { type: meta.split(';')[0] || '' });
+  }
   function saveUrl(u, name) {
+    var b = null;
+    try { b = BLOBS.get(u) || (/^data:/i.test(u) ? dataBlob(u) : null); } catch (e) {}
+    if (b) { sendBlob(b, name, 'save'); return; }
     fetch(u).then(function (r) { return r.blob(); })
-      .then(function (b) { sendBlob(b, name, 'save'); })
+      .then(function (bl) { sendBlob(bl, name, 'save'); })
       .catch(function () { post({ t: 'toast', m: 'Saqlab bo‘lmadi' }); });
   }
   window.__lzSaveUrl = saveUrl;
